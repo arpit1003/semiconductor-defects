@@ -37,20 +37,20 @@
   },
   "cross_validation_auc": {
     "real_correct": {
-      "mean": 0.7,
+      "mean": 0.688,
       "sd": 0.016
     },
     "real_leaky": {
-      "mean": 0.741,
-      "sd": 0.005
+      "mean": 0.725,
+      "sd": 0.006
     },
     "shuffled_correct": {
       "mean": 0.504,
-      "sd": 0.031
+      "sd": 0.033
     },
     "shuffled_leaky": {
-      "mean": 0.649,
-      "sd": 0.019
+      "mean": 0.611,
+      "sd": 0.032
     }
   }
 }

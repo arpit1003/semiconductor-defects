@@ -26,22 +26,23 @@ def forward_score(args):
 
 
 def leakage_job(args):
-    seed, leak, shuffle = args
+    seed, leak, shuffle, k, lam = args
     X, y, _ = load()
     rng = np.random.default_rng(seed)
     if shuffle:
         y = rng.permutation(y)      # labels carry no information, so the true AUC is 0.5
-    return cross_validate(X, y, 20, 0.1, rng, leak)
+    return cross_validate(X, y, k, lam, rng, leak)
 
 
 def main():
     X, y, time = load()
     n = int(0.7 * len(y))
-    jobs = [(s, leak, sh) for sh in (False, True) for leak in (False, True) for s in range(20)]
     with ProcessPoolExecutor(5) as pool:
         grid = list(pool.map(forward_score, GRID))
+        k, lam = GRID[int(np.argmax(grid))]
+        jobs = [(s, leak, sh, k, lam)
+                for sh in (False, True) for leak in (False, True) for s in range(20)]
         cv = np.array(list(pool.map(leakage_job, jobs, chunksize=4))).reshape(4, 20)
-    k, lam = GRID[int(np.argmax(grid))]
     s, t = fit_predict(X[:n], y[:n], X[n:], k, lam), y[n:]
 
     rng = np.random.default_rng(0)
