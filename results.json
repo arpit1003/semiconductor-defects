@@ -1,0 +1,56 @@
+{
+  "chosen": {
+    "sensors": 10,
+    "penalty": 0.01,
+    "validation_auc": 0.6231114609605427
+  },
+  "train": {
+    "items": 1096,
+    "failures": 78,
+    "until": "2008-09-26 02:26:00"
+  },
+  "test": {
+    "items": 471,
+    "failures": 26,
+    "failure_rate": 0.055201698513800426,
+    "auc": {
+      "value": 0.576,
+      "interval_95": [
+        0.458,
+        0.686
+      ]
+    },
+    "average_precision": {
+      "value": 0.084,
+      "interval_95": [
+        0.055,
+        0.167
+      ]
+    },
+    "caught_inspecting_20_percent": {
+      "value": 0.231,
+      "interval_95": [
+        0.077,
+        0.423
+      ]
+    }
+  },
+  "cross_validation_auc": {
+    "real_correct": {
+      "mean": 0.7,
+      "sd": 0.016
+    },
+    "real_leaky": {
+      "mean": 0.741,
+      "sd": 0.005
+    },
+    "shuffled_correct": {
+      "mean": 0.504,
+      "sd": 0.031
+    },
+    "shuffled_leaky": {
+      "mean": 0.649,
+      "sd": 0.019
+    }
+  }
+}
