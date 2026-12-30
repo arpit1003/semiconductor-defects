@@ -1,0 +1,5 @@
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = ["B905"]     # zip() without strict
