@@ -21,6 +21,7 @@ class Prepare:
     """Drop unusable sensors, fill gaps with medians, standardise and limit outliers."""
 
     def fit(self, X):
+        """Learn which sensors to keep and their medians, means and standard deviations."""
         present = np.isfinite(X)
         self.keep = present.mean(0) >= 0.5
         self.median = np.nanmedian(X[:, self.keep], axis=0)
@@ -73,6 +74,7 @@ def auc(y, s):
 
 
 def average_precision(y, s):
+    """Mean precision at the rank of each failed item."""
     hit = y[np.argsort(-s, kind="stable")]
     return float((np.cumsum(hit) / np.arange(1, len(y) + 1))[hit == 1].mean())
 

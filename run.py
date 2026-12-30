@@ -3,14 +3,17 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
+from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
 from model import auc, average_precision, caught, cross_validate, fit_predict, load
 
+HERE = Path(__file__).parent
 GRID = list(product([10, 20, 40, 80, 1000], [0.01, 0.1, 1.0]))   # sensors kept, penalty
 TEAL, RED, GREY = "#1f7a78", "#c0392b", "#aab4b8"
 
@@ -26,6 +29,7 @@ def forward_score(args):
 
 
 def leakage_job(args):
+    """Cross-validated AUC for one random split, with or without leakage and shuffled labels."""
     seed, leak, shuffle, k, lam = args
     X, y, _ = load()
     rng = np.random.default_rng(seed)
@@ -64,8 +68,7 @@ def main():
                                        "sd": round(float(v.std(ddof=1)), 3)}
                                    for m, v in zip(names, cv)}
     print(json.dumps(out, indent=2))
-    with open("results.json", "w") as f:
-        json.dump(out, f, indent=2)
+    (HERE / "results.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
     share = np.linspace(0, 1, 101)
@@ -89,7 +92,7 @@ def main():
           xticklabels=[w.strftime("%d %b") for w in week.unique()[::3]])
     for ax in (a, b, c):
         ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig("results.png", dpi=150)
+    fig.savefig(HERE / "results.png", dpi=150)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,18 @@
 import numpy as np
 import pytest
 
-from model import (Prepare, auc, average_precision, caught, cross_validate, fit_logistic,
-                   fit_predict, folds, load, top_sensors)
+from model import (
+    Prepare,
+    auc,
+    average_precision,
+    caught,
+    cross_validate,
+    fit_logistic,
+    fit_predict,
+    folds,
+    load,
+    top_sensors,
+)
 
 rng = np.random.default_rng(0)
 
